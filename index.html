@@ -1,12 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>KVisionCore</title>
+  <title>KVisionCore – Innovation & Technology</title>
+
+  <meta name="description" content="KVisionCore – Ein unabhängiges Projekt für künstliche Intelligenz, Software und digitale Innovationen.">
 
   <style>
+    /* =========================
+       GRUNDDESIGN
+    ========================= */
+
     * {
       margin: 0;
       padding: 0;
@@ -19,9 +26,18 @@
     }
 
     body {
-      background: #0b1020;
-      color: white;
+      background: #080d19;
+      color: #ffffff;
+      line-height: 1.6;
     }
+
+    a {
+      color: inherit;
+    }
+
+    /* =========================
+       NAVIGATION
+    ========================= */
 
     header {
       position: sticky;
@@ -31,99 +47,137 @@
       justify-content: space-between;
       align-items: center;
       padding: 20px 8%;
-      background: rgba(17, 24, 43, 0.95);
-      border-bottom: 1px solid #24304a;
+      background: rgba(12, 18, 35, 0.96);
+      border-bottom: 1px solid #26314b;
+      backdrop-filter: blur(12px);
     }
 
     .logo {
-      font-size: 28px;
+      font-size: 27px;
       font-weight: bold;
       letter-spacing: 1px;
     }
 
     .logo span {
-      color: #8b9cff;
+      color: #8498ff;
     }
 
     nav {
       display: flex;
-      gap: 20px;
+      gap: 24px;
+      flex-wrap: wrap;
     }
 
     nav a {
-      color: white;
+      color: #c4cce0;
       text-decoration: none;
       transition: 0.3s;
+      font-size: 15px;
     }
 
     nav a:hover {
       color: #8b9cff;
     }
 
+    /* =========================
+       BUTTONS
+    ========================= */
+
+    .button {
+      display: inline-block;
+      padding: 15px 30px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7166ff, #4859dc);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      transition: 0.25s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(100, 100, 255, 0.25);
+    }
+
+    /* =========================
+       STARTSEITE
+    ========================= */
+
     .hero {
-      min-height: 75vh;
+      min-height: 82vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 80px 20px;
+      padding: 90px 20px;
+
       background:
-        radial-gradient(circle at top, #1d2a55 0%, transparent 45%),
-        #0b1020;
+        radial-gradient(
+          ellipse at top,
+          rgba(72, 91, 190, 0.28),
+          transparent 65%
+        ),
+        #080d19;
     }
 
     .hero h1 {
-      font-size: clamp(50px, 9vw, 100px);
-      margin-bottom: 20px;
+      font-size: clamp(45px, 8vw, 95px);
+      line-height: 1.15;
+      margin-bottom: 25px;
     }
 
     .hero h1 span {
-      color: #8b9cff;
+      color: #8498ff;
     }
 
     .hero p {
-      max-width: 750px;
-      font-size: 20px;
-      line-height: 1.7;
-      color: #b9c2d8;
+      max-width: 720px;
+      color: #aeb9d1;
+      font-size: 19px;
       margin-bottom: 35px;
     }
 
-    .button {
-      display: inline-block;
-      background: #6c63ff;
-      color: white;
-      padding: 15px 30px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.3s;
+    .hero-label {
+      color: #9baeff;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
     }
 
-    .button:hover {
-      transform: translateY(-3px);
-      background: #817aff;
-    }
+    /* =========================
+       ALLGEMEINE SEKTIONEN
+    ========================= */
 
     section {
-      padding: 90px 8%;
+      padding: 95px 8%;
+      scroll-margin-top: 85px;
     }
 
     .section-title {
       text-align: center;
       font-size: 42px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-title span {
+      color: #8498ff;
     }
 
     .section-description {
-      max-width: 750px;
+      max-width: 760px;
       margin: 0 auto 50px;
       text-align: center;
-      color: #b9c2d8;
-      line-height: 1.7;
-      font-size: 18px;
+      color: #aeb9d1;
+      font-size: 17px;
+      line-height: 1.8;
     }
+
+    /* =========================
+       PROJEKTBEREICHE
+    ========================= */
 
     .cards {
       display: flex;
@@ -133,42 +187,61 @@
     }
 
     .card {
-      background: #121a2e;
-      border: 1px solid #24304a;
+      background: #111a2e;
+      border: 1px solid #263451;
       border-radius: 18px;
-      padding: 30px;
+      padding: 32px;
       width: 300px;
       transition: 0.3s;
     }
 
     .card:hover {
-      transform: translateY(-8px);
-      border-color: #6c63ff;
+      transform: translateY(-7px);
+      border-color: #7185ff;
     }
 
     .card h3 {
-      color: #9baeff;
       font-size: 24px;
+      color: #9baeff;
       margin-bottom: 15px;
     }
 
     .card p {
-      color: #b9c2d8;
-      line-height: 1.6;
+      color: #aeb9d1;
+      line-height: 1.8;
     }
 
+    .card-label {
+      color: #778aff;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    /* =========================
+       LYORA
+    ========================= */
+
     .lyora {
-      max-width: 900px;
+      max-width: 950px;
       margin: auto;
-      background: linear-gradient(135deg, #161f3d, #10182b);
-      border: 1px solid #35446d;
-      border-radius: 25px;
-      padding: 50px;
+      padding: 65px 40px;
       text-align: center;
+      border: 1px solid #394b79;
+      border-radius: 25px;
+
+      background:
+        radial-gradient(
+          circle at top,
+          rgba(100, 105, 255, 0.2),
+          transparent 70%
+        ),
+        linear-gradient(135deg, #151f3d, #0d1428);
     }
 
     .lyora h2 {
-      font-size: 45px;
+      font-size: 48px;
       margin-bottom: 20px;
     }
 
@@ -177,273 +250,523 @@
     }
 
     .lyora p {
-      color: #b9c2d8;
-      line-height: 1.7;
-      font-size: 18px;
       max-width: 650px;
       margin: auto;
+      color: #bac5df;
+      font-size: 18px;
+      line-height: 1.8;
     }
 
+    /* =========================
+       ROADMAP
+    ========================= */
+
     .roadmap {
-      max-width: 800px;
+      max-width: 850px;
       margin: auto;
     }
 
     .roadmap-item {
-      background: #121a2e;
-      border-left: 4px solid #6c63ff;
-      margin-bottom: 20px;
-      padding: 25px;
-      border-radius: 0 15px 15px 0;
+      background: #111a2e;
+      border: 1px solid #273553;
+      border-left: 4px solid #7166ff;
+      padding: 28px;
+      margin-bottom: 22px;
+      border-radius: 0 16px 16px 0;
     }
 
     .roadmap-item h3 {
-      margin-bottom: 10px;
       color: #9baeff;
+      font-size: 22px;
+      margin-bottom: 10px;
     }
 
     .roadmap-item p {
-      color: #b9c2d8;
-      line-height: 1.6;
+      color: #aeb9d1;
     }
 
-    .ideas-box {
-      max-width: 800px;
+    .phase {
+      color: #8498ff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    /* =========================
+       ÜBER KVISIONCORE
+    ========================= */
+
+    .about-box {
+      max-width: 850px;
       margin: auto;
-      background: #121a2e;
-      border: 1px solid #24304a;
-      padding: 35px;
+      background: #111a2e;
+      border: 1px solid #293754;
       border-radius: 20px;
+      padding: 40px;
+      text-align: center;
     }
 
-    .ideas-box h3 {
-      font-size: 28px;
-      margin-bottom: 10px;
-      color: #9baeff;
+    .about-box p {
+      color: #b6c1d9;
+      font-size: 17px;
+      line-height: 1.9;
     }
 
-    .ideas-box p {
-      color: #b9c2d8;
-      line-height: 1.6;
-      margin-bottom: 20px;
-    }
+    /* =========================
+       IDEEN UND FEEDBACK
+    ========================= */
 
-    textarea {
-      width: 100%;
-      min-height: 140px;
-      resize: vertical;
-      padding: 15px;
-      border-radius: 12px;
+    .contact-box {
+      max-width: 850px;
+      margin: auto;
+      padding: 45px 30px;
+      background: linear-gradient(135deg, #151f3b, #10182b);
       border: 1px solid #35446d;
-      background: #0b1020;
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .contact-box h3 {
+      color: #ffffff;
+      font-size: 27px;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #b9c2d8;
+      max-width: 650px;
+      margin: 0 auto 25px;
+    }
+
+    .contact-button {
+      display: inline-block;
+      padding: 16px 30px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7166ff, #4859dc);
       color: white;
-      font-size: 16px;
-      margin-bottom: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.25s;
     }
 
-    textarea:focus {
-      outline: none;
-      border-color: #6c63ff;
+    .contact-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(100, 100, 255, 0.25);
     }
 
-    button {
-      background: #6c63ff;
-      color: white;
-      border: none;
-      padding: 14px 25px;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-      transition: 0.3s;
+    .contact-divider {
+      height: 1px;
+      background: #34415e;
+      margin: 35px auto;
+      max-width: 500px;
     }
 
-    button:hover {
-      background: #817aff;
+    .contact-email {
+      color: #9baeff;
+      text-decoration: none;
+      font-weight: bold;
     }
+
+    /* =========================
+       FOOTER
+    ========================= */
 
     footer {
+      padding: 45px 20px;
       text-align: center;
-      padding: 35px 20px;
-      background: #11182b;
-      color: #8f9ab3;
+      background: #0c1323;
+      border-top: 1px solid #26314b;
     }
 
-    @media (max-width: 700px) {
+    footer .footer-logo {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    footer .footer-logo span {
+      color: #8498ff;
+    }
+
+    footer p {
+      color: #8996b0;
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    /* =========================
+       MOBILE DESIGN
+    ========================= */
+
+    @media (max-width: 750px) {
+
       header {
         flex-direction: column;
-        gap: 15px;
+        gap: 17px;
+        padding: 20px;
       }
 
       nav {
-        flex-wrap: wrap;
         justify-content: center;
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: 13px;
       }
 
       section {
         padding: 70px 20px;
       }
 
+      .hero {
+        min-height: 70vh;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .section-title {
+        font-size: 34px;
+      }
+
       .lyora {
+        padding: 40px 22px;
+      }
+
+      .lyora h2 {
+        font-size: 38px;
+      }
+
+      .about-box {
+        padding: 28px 20px;
+      }
+
+      .contact-box {
         padding: 35px 20px;
       }
     }
+
   </style>
 </head>
 
 <body>
 
+  <!-- =========================
+       HEADER
+  ========================= -->
+
   <header>
-    <div class="logo">K<span>VisionCore</span></div>
+
+    <div class="logo">
+      K<span>VisionCore</span>
+    </div>
 
     <nav>
       <a href="#start">Start</a>
       <a href="#bereiche">Bereiche</a>
       <a href="#lyora">Lyora</a>
       <a href="#roadmap">Roadmap</a>
-      <a href="#ideen">Ideen</a>
+      <a href="#about">Über uns</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
+
   </header>
+
 
   <main>
 
+    <!-- =========================
+         STARTSEITE
+    ========================= -->
+
     <section class="hero" id="start">
-      <h1>Welcome to <span>KVisionCore</span></h1>
+
+      <div class="hero-label">
+        Independent Digital Project
+      </div>
+
+      <h1>
+        Welcome to<br>
+        <span>KVisionCore</span>
+      </h1>
 
       <p>
-        Eine wachsende Plattform für künstliche Intelligenz,
-        Software, digitale Werkzeuge und neue Ideen.
+        Ein unabhängiges Projekt rund um künstliche Intelligenz,
+        Softwareentwicklung, digitale Technologien und neue Ideen.
       </p>
 
-      <a href="#bereiche" class="button">Vision entdecken</a>
+      <a href="#bereiche" class="button">
+        Unsere Vision entdecken
+      </a>
+
     </section>
 
 
+    <!-- =========================
+         BEREICHE
+    ========================= -->
+
     <section id="bereiche">
-      <h2 class="section-title">Unsere Bereiche</h2>
+
+      <h2 class="section-title">
+        Unsere <span>Bereiche</span>
+      </h2>
 
       <p class="section-description">
-        KVisionCore soll Schritt für Schritt wachsen. Diese Bereiche
-        zeigen, in welche Richtung sich das Projekt entwickeln kann.
+        KVisionCore verbindet verschiedene digitale Themenbereiche.
+        Von künstlicher Intelligenz über Software bis hin zu
+        zukünftigen technologischen Projekten.
       </p>
 
       <div class="cards">
 
         <div class="card">
-          <h3>KI</h3>
+          <div class="card-label">01 / Intelligence</div>
+          <h3>Künstliche Intelligenz</h3>
           <p>
-            Intelligente Tools, Assistenten und zukünftige
-            KI-Anwendungen.
+            Entwicklung und Erforschung intelligenter Systeme,
+            digitaler Assistenten und zukünftiger KI-Anwendungen.
           </p>
         </div>
 
         <div class="card">
+          <div class="card-label">02 / Development</div>
           <h3>Software</h3>
           <p>
-            Programme und Werkzeuge, die Aufgaben einfacher,
-            schneller und übersichtlicher machen sollen.
+            Eigene Programme, digitale Werkzeuge und Anwendungen,
+            die neue Möglichkeiten schaffen und Aufgaben vereinfachen.
           </p>
         </div>
 
         <div class="card">
+          <div class="card-label">03 / Innovation</div>
           <h3>Neue Projekte</h3>
           <p>
-            Experimente, Ideen und neue digitale Projekte,
-            die KVisionCore in Zukunft erweitern.
+            Neue Konzepte, Experimente und technische Ideen,
+            die KVisionCore in Zukunft erweitern können.
           </p>
         </div>
 
       </div>
+
     </section>
 
 
+    <!-- =========================
+         LYORA
+    ========================= -->
+
     <section id="lyora">
+
       <div class="lyora">
 
-        <h2>Meet <span>Lyora</span></h2>
+        <div class="hero-label">
+          Future AI Concept
+        </div>
+
+        <h2>
+          Meet <span>Lyora</span>
+        </h2>
 
         <p>
-          Lyora ist der Name eines zukünftigen KI-Konzepts innerhalb
-          von KVisionCore. Die Idee soll sich im Laufe der Zeit
-          weiterentwickeln und neue Funktionen erhalten.
+          Lyora ist ein zukünftiges KI-Konzept innerhalb
+          von KVisionCore. Das Projekt soll sich Schritt
+          für Schritt weiterentwickeln und neue intelligente
+          Funktionen erhalten.
         </p>
 
       </div>
+
     </section>
 
 
+    <!-- =========================
+         ROADMAP
+    ========================= -->
+
     <section id="roadmap">
-      <h2 class="section-title">KVisionCore Roadmap</h2>
+
+      <h2 class="section-title">
+        KVisionCore <span>Roadmap</span>
+      </h2>
 
       <p class="section-description">
-        Hier siehst du einige mögliche Entwicklungsschritte
-        für KVisionCore.
+        Die Roadmap zeigt die geplanten Entwicklungsrichtungen
+        und zukünftigen Ziele von KVisionCore.
       </p>
 
       <div class="roadmap">
 
         <div class="roadmap-item">
-          <h3>Phase 1 — Website</h3>
+
+          <div class="phase">Phase 01</div>
+
+          <h3>Grundaufbau</h3>
+
           <p>
-            Aufbau einer modernen Website als zentrale Plattform
-            für KVisionCore.
+            Aufbau und Weiterentwicklung der KVisionCore-Plattform.
+            Dazu gehören die Website, das Design, die technische
+            Grundlage und die ersten eigenen Konzepte.
           </p>
+
         </div>
 
-        <div class="roadmap-item">
-          <h3>Phase 2 — Tools</h3>
-          <p>
-            Entwicklung und Integration erster digitaler
-            Funktionen und Werkzeuge.
-          </p>
-        </div>
 
         <div class="roadmap-item">
-          <h3>Phase 3 — KI</h3>
+
+          <div class="phase">Phase 02</div>
+
+          <h3>Software & Tools</h3>
+
           <p>
-            Erforschung und Integration von KI-Funktionen
-            in zukünftige KVisionCore-Projekte.
+            Entwicklung erster eigener Programme, digitaler
+            Werkzeuge und praktischer Anwendungen.
           </p>
+
+        </div>
+
+
+        <div class="roadmap-item">
+
+          <div class="phase">Phase 03</div>
+
+          <h3>KI-Entwicklung</h3>
+
+          <p>
+            Weiterentwicklung des Lyora-Konzepts und Erforschung
+            neuer Möglichkeiten im Bereich künstlicher Intelligenz.
+          </p>
+
+        </div>
+
+
+        <div class="roadmap-item">
+
+          <div class="phase">Phase 04</div>
+
+          <h3>Erweiterung</h3>
+
+          <p>
+            Ausbau der Plattform, neue Projekte und zusätzliche
+            Funktionen für die Zukunft von KVisionCore.
+          </p>
+
         </div>
 
       </div>
+
     </section>
 
 
-    <!-- IDEEN-BEREICH -->
+    <!-- =========================
+         ÜBER KVISIONCORE
+    ========================= -->
 
-    <section id="ideen">
+    <section id="about">
 
-      <h2 class="section-title">Deine Idee</h2>
+      <h2 class="section-title">
+        Über <span>KVisionCore</span>
+      </h2>
 
       <p class="section-description">
-        Hast du eine Idee für KVisionCore?
-        Schicke uns deinen Vorschlag für eine neue Funktion,
-        ein Programm oder ein zukünftiges KI-Projekt.
+        Eine eigene Vision. Eigene Ideen. Eigene Entwicklungen.
       </p>
 
-      <div class="ideas-box">
-
-        <h3>Schreib uns deine Idee</h3>
+      <div class="about-box">
 
         <p>
-          Schreibe deinen Vorschlag in das Feld und klicke anschließend
-          auf „E-Mail senden“.
+          KVisionCore ist ein unabhängiges, privat entwickeltes
+          Projekt mit dem Ziel, eigene Ideen im Bereich
+          Technologie, künstliche Intelligenz und Software
+          umzusetzen.
+          <br><br>
+          Das Projekt wird eigenständig entwickelt und soll
+          kontinuierlich wachsen. Neue Konzepte, Experimente
+          und Verbesserungen bilden die Grundlage für die
+          zukünftige Entwicklung.
+          <br><br>
+          KVisionCore steht für Kreativität, technisches
+          Interesse und die Motivation, eigene digitale
+          Projekte zu verwirklichen.
         </p>
 
-        <textarea
-          id="ideaInput"
-          placeholder="Schreibe deine Idee hier..."
-        ></textarea>
+      </div>
 
-        <button onclick="submitIdea()">
-          E-Mail senden
-        </button>
+    </section>
 
-        <p style="margin-top: 20px;">
-          Du kannst uns auch direkt schreiben:
+
+    <!-- =========================
+         IDEEN UND FEEDBACK
+    ========================= -->
+
+    <section id="kontakt">
+
+      <h2 class="section-title">
+        Ideen & <span>Feedback</span>
+      </h2>
+
+      <p class="section-description">
+        KVisionCore soll sich stetig verbessern.
+        Neue Ideen, Vorschläge und konstruktive Kritik
+        sind jederzeit willkommen.
+      </p>
+
+
+      <!-- IDEEN -->
+
+      <div class="contact-box">
+
+        <h3>Hast du eine Idee?</h3>
+
+        <p>
+          Du hast einen Vorschlag für eine neue Funktion,
+          ein eigenes Programm oder ein zukünftiges
+          KVisionCore-Projekt?
+        </p>
+
+        <a
+          class="contact-button"
+          href="mailto:KVisionCore@web.de?subject=Neue%20Idee%20f%C3%BCr%20KVisionCore&body=Hallo%20KVisionCore%2C%0A%0AIch%20habe%20eine%20Idee%20f%C3%BCr%20euch%3A%0A%0A"
+        >
+          ✉ Idee für KVisionCore
+        </a>
+
+
+        <div class="contact-divider"></div>
+
+
+        <!-- FEEDBACK -->
+
+        <h3>Feedback & Verbesserungen</h3>
+
+        <p>
+          Du hast Kritik, einen Verbesserungsvorschlag
+          oder möchtest deine Meinung zum Projekt teilen?
+          Dann freuen wir uns auf deine Nachricht.
+        </p>
+
+        <a
+          class="contact-button"
+          href="mailto:KVisionCore@web.de?subject=Feedback%20f%C3%BCr%20KVisionCore&body=Hallo%20KVisionCore%2C%0A%0AMein%20Feedback%20zum%20Projekt%3A%0A%0A"
+        >
+          Feedback senden
+        </a>
+
+
+        <div class="contact-divider"></div>
+
+        <p>
+          Direkter Kontakt:
           <a
+            class="contact-email"
             href="mailto:KVisionCore@web.de"
-            style="color: #9baeff; text-decoration: none;"
           >
             KVisionCore@web.de
           </a>
@@ -456,46 +779,33 @@
   </main>
 
 
+  <!-- =========================
+       FOOTER
+  ========================= -->
+
   <footer>
-    <p>© 2026 KVisionCore</p>
-    <p>Intelligent Software. Simple Solutions.</p>
+
+    <div class="footer-logo">
+      K<span>VisionCore</span>
+    </div>
+
+    <p>
+      Independent Digital Project
+    </p>
+
+    <p>
+      Intelligent Software. New Ideas. Future Technology.
+    </p>
+
+    <p style="margin-top: 20px;">
+      © 2026 KVisionCore
+    </p>
+
   </footer>
 
+</body>
+</html>
 
-  <script>
-
-    function submitIdea() {
-
-      const input = document.getElementById("ideaInput");
-      const idea = input.value.trim();
-
-      if (idea === "") {
-        alert("Bitte schreibe zuerst eine Idee.");
-        return;
-      }
-
-      const email = "KVisionCore@web.de";
-
-      const subject = "Neue Idee für KVisionCore";
-
-      const body =
-        "Hallo KVisionCore,\n\n" +
-        "ich habe folgende Idee:\n\n" +
-        idea +
-        "\n\nViele Grüße";
-
-
-      window.location.href =
-        "mailto:" +
-        email +
-        "?subject=" +
-        encodeURIComponent(subject) +
-        "&body=" +
-        encodeURIComponent(body);
-
-    }
-
-  </script>
 
 </body>
 </html>
