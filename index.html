@@ -1,811 +1,277 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>KVisionCore – Innovation & Technology</title>
-
-  <meta name="description" content="KVisionCore – Ein unabhängiges Projekt für künstliche Intelligenz, Software und digitale Innovationen.">
-
+  <meta name="theme-color" content="#08090c">
+  <meta name="description" content="K Vision Core – Technologie, Forschung und Innovation.">
+  <title>K Vision Core | Technologie. Forschung. Innovation.</title>
   <style>
-    /* =========================
-       GRUNDDESIGN
-    ========================= */
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
+    :root {
+      --bg:#08090c; --panel:#101319; --panel2:#0c0f14; --text:#edf0f5;
+      --muted:#a5acb8; --red:#a9152c; --red2:#e12b43; --blue:#14518e;
+      --line:rgba(210,220,235,.16); --max:1200px;
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
     body {
-      background: #080d19;
-      color: #ffffff;
-      line-height: 1.6;
+      margin:0; color:var(--text); background:
+        radial-gradient(ellipse at 0% 18%,rgba(15,76,139,.19),transparent 34%),
+        radial-gradient(ellipse at 100% 32%,rgba(151,17,39,.16),transparent 35%),
+        #08090c;
+      font-family:Inter,Arial,sans-serif; line-height:1.6; overflow-x:hidden;
     }
-
-    a {
-      color: inherit;
+    body::before {
+      content:""; position:fixed; inset:0; pointer-events:none; z-index:-1; opacity:.23;
+      background-image: repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px),
+                        repeating-linear-gradient(-45deg,rgba(0,0,0,.35) 0 2px,transparent 2px 7px);
+      background-size:12px 12px; mask-image:linear-gradient(to bottom,black,transparent 95%);
     }
-
-    /* =========================
-       NAVIGATION
-    ========================= */
-
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    .container { width:min(var(--max),calc(100% - 44px)); margin:auto; }
+    .topline { height:2px; background:linear-gradient(90deg,var(--blue),#263342 34%,var(--red),#31343b); }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 8%;
-      background: rgba(12, 18, 35, 0.96);
-      border-bottom: 1px solid #26314b;
-      backdrop-filter: blur(12px);
+      position:sticky; top:0; z-index:20; background:rgba(7,8,11,.91);
+      backdrop-filter:blur(16px); border-bottom:1px solid var(--line);
     }
-
-    .logo {
-      font-size: 27px;
-      font-weight: bold;
-      letter-spacing: 1px;
+    .nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand { display:flex; align-items:center; gap:11px; white-space:nowrap; font:700 23px Rajdhani,sans-serif; letter-spacing:1.5px; }
+    .brand-mark {
+      width:42px;height:42px;display:grid;place-items:center;font:700 34px Rajdhani,sans-serif;
+      color:#e7ebf2; transform:skew(-10deg); text-shadow:-2px 1px var(--blue),2px -1px var(--red);
     }
-
-    .logo span {
-      color: #8498ff;
+    .brand em { color:var(--red2); font-style:normal; }
+    .navlinks { display:flex; align-items:center; gap:clamp(10px,1.5vw,23px); }
+    .navlinks a { color:#c7ccd5; font-size:12px; transition:color .25s; position:relative; }
+    .navlinks a::after { content:"";position:absolute;left:0;right:100%;bottom:-10px;height:2px;background:var(--red2);transition:right .25s; }
+    .navlinks a:hover,.navlinks a.active { color:white; }
+    .navlinks a:hover::after,.navlinks a.active::after { right:0; }
+    .outline-btn,.menu-toggle {
+      border:1px solid rgba(220,225,235,.28); background:#08090c; color:white; border-radius:999px;
+      padding:11px 20px; cursor:pointer; transition:.3s; position:relative; isolation:isolate;
     }
-
-    nav {
-      display: flex;
-      gap: 24px;
-      flex-wrap: wrap;
+    .outline-btn::before { content:"";position:absolute;inset:-2px;border:1px solid transparent;border-radius:inherit;z-index:-1;transition:.3s; }
+    .outline-btn:hover::before { border-color:var(--red2); box-shadow:0 0 13px rgba(225,43,67,.25); }
+    .outline-btn:hover { border-color:rgba(225,43,67,.55); transform:translateY(-1px); }
+    .menu-toggle { display:none; padding:9px 13px; }
+    .hero { min-height:610px; display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:24px; padding:72px 0 54px; position:relative; }
+    .eyebrow { color:#b9c1cd; font:600 13px Rajdhani,sans-serif; letter-spacing:4px; text-transform:uppercase; }
+    h1,h2,h3 { font-family:Rajdhani,Inter,sans-serif; line-height:1.08; margin:0; }
+    h1 { font-size:clamp(48px,7vw,86px); letter-spacing:1px; margin:16px 0 10px; text-transform:uppercase; }
+    h1 span { color:var(--red2); text-shadow:0 0 20px rgba(169,21,44,.18); }
+    .hero-sub { font:600 15px Rajdhani,sans-serif; letter-spacing:5px; color:#d5d9e0; text-transform:uppercase; }
+    .hero-copy { max-width:620px; color:var(--muted); font-size:15px; margin:25px 0 28px; }
+    .actions { display:flex; flex-wrap:wrap; gap:14px; }
+    .hero-art {
+      min-height:390px; display:grid; place-items:center; position:relative; isolation:isolate;
+      background:radial-gradient(circle,rgba(32,47,65,.35),transparent 58%);
     }
-
-    nav a {
-      color: #c4cce0;
-      text-decoration: none;
-      transition: 0.3s;
-      font-size: 15px;
+    .orbit { width:min(390px,85vw); aspect-ratio:1; border:1px solid rgba(105,142,183,.22); border-radius:50%; position:absolute; transform:rotate(-18deg); }
+    .orbit::before,.orbit::after { content:"";position:absolute;inset:23px;border:1px solid rgba(169,21,44,.25);border-radius:50%;transform:rotate(55deg) scaleX(1.3); }
+    .orbit::after { inset:55px;border-color:rgba(35,111,184,.3);transform:rotate(-45deg) scaleX(1.35); }
+    .hero-k {
+      font:700 clamp(180px,26vw,310px)/.8 Rajdhani,sans-serif; color:#252a32;
+      background:linear-gradient(135deg,#f0f2f5 4%,#626b77 25%,#15191f 49%,#89919c 68%,#242932 90%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      filter:drop-shadow(-5px 5px 0 rgba(20,81,142,.65)) drop-shadow(5px -4px 0 rgba(169,21,44,.6));
+      transform:skew(-9deg); z-index:1;
     }
-
-    nav a:hover {
-      color: #8b9cff;
-    }
-
-    /* =========================
-       BUTTONS
-    ========================= */
-
-    .button {
-      display: inline-block;
-      padding: 15px 30px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #7166ff, #4859dc);
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-      border: none;
-      transition: 0.25s;
-    }
-
-    .button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(100, 100, 255, 0.25);
-    }
-
-    /* =========================
-       STARTSEITE
-    ========================= */
-
-    .hero {
-      min-height: 82vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 90px 20px;
-
-      background:
-        radial-gradient(
-          ellipse at top,
-          rgba(72, 91, 190, 0.28),
-          transparent 65%
-        ),
-        #080d19;
-    }
-
-    .hero h1 {
-      font-size: clamp(45px, 8vw, 95px);
-      line-height: 1.15;
-      margin-bottom: 25px;
-    }
-
-    .hero h1 span {
-      color: #8498ff;
-    }
-
-    .hero p {
-      max-width: 720px;
-      color: #aeb9d1;
-      font-size: 19px;
-      margin-bottom: 35px;
-    }
-
-    .hero-label {
-      color: #9baeff;
-      font-size: 13px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-
-    /* =========================
-       ALLGEMEINE SEKTIONEN
-    ========================= */
-
-    section {
-      padding: 95px 8%;
-      scroll-margin-top: 85px;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 42px;
-      margin-bottom: 18px;
-    }
-
-    .section-title span {
-      color: #8498ff;
-    }
-
-    .section-description {
-      max-width: 760px;
-      margin: 0 auto 50px;
-      text-align: center;
-      color: #aeb9d1;
-      font-size: 17px;
-      line-height: 1.8;
-    }
-
-    /* =========================
-       PROJEKTBEREICHE
-    ========================= */
-
-    .cards {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 25px;
-    }
-
+    .hero-art::after { content:"";position:absolute;width:72%;height:1px;background:linear-gradient(90deg,transparent,var(--blue),#aeb7c2,var(--red),transparent);bottom:17%; }
+    .section { padding:82px 0; border-top:1px solid var(--line); position:relative; }
+    .section-head { max-width:720px; margin-bottom:34px; }
+    .section-head h2 { font-size:clamp(34px,5vw,50px); margin:9px 0 12px; }
+    .section-head p,.muted { color:var(--muted); }
+    .accent { color:var(--red2); }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:17px; }
     .card {
-      background: #111a2e;
-      border: 1px solid #263451;
-      border-radius: 18px;
-      padding: 32px;
-      width: 300px;
-      transition: 0.3s;
+      background:linear-gradient(145deg,rgba(23,28,36,.94),rgba(8,10,14,.96)); border:1px solid var(--line);
+      padding:25px; min-height:190px; position:relative; overflow:hidden; transition:transform .3s,border-color .3s;
+      clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));
     }
-
-    .card:hover {
-      transform: translateY(-7px);
-      border-color: #7185ff;
+    .card::before { content:"";position:absolute;left:0;top:0;width:58px;height:2px;background:var(--blue);box-shadow:0 0 12px rgba(20,81,142,.55); }
+    .card:nth-child(even)::before { background:var(--red);box-shadow:0 0 12px rgba(169,21,44,.45); }
+    .card:hover { transform:translateY(-5px);border-color:rgba(225,43,67,.5); }
+    .card .icon { color:#9cb6d2; font:600 25px Rajdhani,sans-serif; margin-bottom:20px; }
+    .card h3 { font-size:25px; margin-bottom:9px; }
+    .card p { color:var(--muted);font-size:14px;margin:0; }
+    .split { display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center; }
+    .feature-panel { padding:30px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(20,81,142,.11),rgba(169,21,44,.08)); }
+    .feature-panel h3 { font-size:29px;margin-bottom:12px; }
+    .list { padding:0;list-style:none; }
+    .list li { padding:11px 0;border-bottom:1px solid var(--line);color:#c4cad3; }
+    .list li::before { content:"/";color:var(--red2);margin-right:12px; }
+    .project-status { display:inline-block;margin-top:18px;font-size:11px;letter-spacing:1px;color:#c5d5e7;border:1px solid rgba(80,130,180,.35);padding:5px 9px;border-radius:3px; }
+    .timeline { border-left:1px solid rgba(169,21,44,.55);margin-left:8px;padding-left:25px;display:grid;gap:25px; }
+    .timeline-item { position:relative; }
+    .timeline-item::before { content:"";position:absolute;width:9px;height:9px;background:var(--red2);border-radius:50%;left:-30px;top:7px;box-shadow:0 0 12px rgba(225,43,67,.45); }
+    .timeline-item h3 { font-size:22px; }
+    .timeline-item p { color:var(--muted);margin:5px 0 0;font-size:14px; }
+    .contact-box { border:1px solid var(--line);padding:32px;background:linear-gradient(110deg,rgba(20,81,142,.12),rgba(169,21,44,.1));display:flex;justify-content:space-between;align-items:center;gap:25px; }
+    footer { border-top:1px solid var(--line);padding:30px 0;color:#8f98a6;font-size:12px; }
+    .footer-row { display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap; }
+    .small-links { display:flex;gap:18px;flex-wrap:wrap; }
+    .small-links a:hover { color:white; }
+    .reveal { opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s; }
+    .reveal.visible { opacity:1;transform:none; }
+    .notice { font-size:12px;color:#8993a2;margin-top:14px; }
+    @media(max-width:1000px) {
+      .navlinks { gap:10px; }.navlinks a {font-size:11px}.nav-contact{display:none}
+      .hero { grid-template-columns:1fr .8fr; }.grid{grid-template-columns:repeat(2,1fr)}
     }
-
-    .card h3 {
-      font-size: 24px;
-      color: #9baeff;
-      margin-bottom: 15px;
+    @media(max-width:760px) {
+      .container{width:min(100% - 32px,var(--max))}
+      .nav{min-height:68px}.menu-toggle{display:block}
+      .navlinks{display:none;position:absolute;top:68px;left:0;right:0;background:#090b10;border-bottom:1px solid var(--line);padding:18px 22px 24px;flex-direction:column;align-items:stretch}
+      .navlinks.open{display:flex}.navlinks a{font-size:14px;padding:8px 0}.navlinks a::after{bottom:2px}
+      .hero{grid-template-columns:1fr;padding:58px 0 45px;min-height:auto}.hero-art{min-height:250px;grid-row:1}
+      .hero-k{font-size:210px}.orbit{width:270px}
+      .hero-copy{font-size:14px}.hero-sub{letter-spacing:3px;font-size:12px}
+      .section{padding:62px 0}.grid{grid-template-columns:1fr}.split{grid-template-columns:1fr;gap:25px}
+      .contact-box{align-items:flex-start;flex-direction:column}.contact-box .outline-btn{width:100%}
     }
-
-    .card p {
-      color: #aeb9d1;
-      line-height: 1.8;
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+      .reveal{opacity:1;transform:none}
     }
-
-    .card-label {
-      color: #778aff;
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-    }
-
-    /* =========================
-       LYORA
-    ========================= */
-
-    .lyora {
-      max-width: 950px;
-      margin: auto;
-      padding: 65px 40px;
-      text-align: center;
-      border: 1px solid #394b79;
-      border-radius: 25px;
-
-      background:
-        radial-gradient(
-          circle at top,
-          rgba(100, 105, 255, 0.2),
-          transparent 70%
-        ),
-        linear-gradient(135deg, #151f3d, #0d1428);
-    }
-
-    .lyora h2 {
-      font-size: 48px;
-      margin-bottom: 20px;
-    }
-
-    .lyora h2 span {
-      color: #9baeff;
-    }
-
-    .lyora p {
-      max-width: 650px;
-      margin: auto;
-      color: #bac5df;
-      font-size: 18px;
-      line-height: 1.8;
-    }
-
-    /* =========================
-       ROADMAP
-    ========================= */
-
-    .roadmap {
-      max-width: 850px;
-      margin: auto;
-    }
-
-    .roadmap-item {
-      background: #111a2e;
-      border: 1px solid #273553;
-      border-left: 4px solid #7166ff;
-      padding: 28px;
-      margin-bottom: 22px;
-      border-radius: 0 16px 16px 0;
-    }
-
-    .roadmap-item h3 {
-      color: #9baeff;
-      font-size: 22px;
-      margin-bottom: 10px;
-    }
-
-    .roadmap-item p {
-      color: #aeb9d1;
-    }
-
-    .phase {
-      color: #8498ff;
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    /* =========================
-       ÜBER KVISIONCORE
-    ========================= */
-
-    .about-box {
-      max-width: 850px;
-      margin: auto;
-      background: #111a2e;
-      border: 1px solid #293754;
-      border-radius: 20px;
-      padding: 40px;
-      text-align: center;
-    }
-
-    .about-box p {
-      color: #b6c1d9;
-      font-size: 17px;
-      line-height: 1.9;
-    }
-
-    /* =========================
-       IDEEN UND FEEDBACK
-    ========================= */
-
-    .contact-box {
-      max-width: 850px;
-      margin: auto;
-      padding: 45px 30px;
-      background: linear-gradient(135deg, #151f3b, #10182b);
-      border: 1px solid #35446d;
-      border-radius: 22px;
-      text-align: center;
-    }
-
-    .contact-box h3 {
-      color: #ffffff;
-      font-size: 27px;
-      margin-bottom: 12px;
-    }
-
-    .contact-box p {
-      color: #b9c2d8;
-      max-width: 650px;
-      margin: 0 auto 25px;
-    }
-
-    .contact-button {
-      display: inline-block;
-      padding: 16px 30px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #7166ff, #4859dc);
-      color: white;
-      font-weight: bold;
-      text-decoration: none;
-      transition: 0.25s;
-    }
-
-    .contact-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(100, 100, 255, 0.25);
-    }
-
-    .contact-divider {
-      height: 1px;
-      background: #34415e;
-      margin: 35px auto;
-      max-width: 500px;
-    }
-
-    .contact-email {
-      color: #9baeff;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    /* =========================
-       FOOTER
-    ========================= */
-
-    footer {
-      padding: 45px 20px;
-      text-align: center;
-      background: #0c1323;
-      border-top: 1px solid #26314b;
-    }
-
-    footer .footer-logo {
-      font-size: 24px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-
-    footer .footer-logo span {
-      color: #8498ff;
-    }
-
-    footer p {
-      color: #8996b0;
-      font-size: 14px;
-      margin: 5px 0;
-    }
-
-    /* =========================
-       MOBILE DESIGN
-    ========================= */
-
-    @media (max-width: 750px) {
-
-      header {
-        flex-direction: column;
-        gap: 17px;
-        padding: 20px;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 15px;
-      }
-
-      nav a {
-        font-size: 13px;
-      }
-
-      section {
-        padding: 70px 20px;
-      }
-
-      .hero {
-        min-height: 70vh;
-      }
-
-      .hero h1 {
-        font-size: 45px;
-      }
-
-      .hero p {
-        font-size: 16px;
-      }
-
-      .section-title {
-        font-size: 34px;
-      }
-
-      .lyora {
-        padding: 40px 22px;
-      }
-
-      .lyora h2 {
-        font-size: 38px;
-      }
-
-      .about-box {
-        padding: 28px 20px;
-      }
-
-      .contact-box {
-        padding: 35px 20px;
-      }
-    }
-
   </style>
 </head>
-
 <body>
-
-  <!-- =========================
-       HEADER
-  ========================= -->
-
+  <div class="topline"></div>
   <header>
-
-    <div class="logo">
-      K<span>VisionCore</span>
+    <div class="container nav">
+      <a class="brand" href="#start" aria-label="K Vision Core Startseite">
+        <span class="brand-mark">K</span><span>K VISION <em>CORE</em></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menü öffnen" aria-expanded="false">Menü ☰</button>
+      <nav class="navlinks" id="navLinks" aria-label="Hauptnavigation">
+        <a href="#start" class="active">Startseite</a>
+        <a href="#ki">KI</a><a href="#software">Software</a><a href="#lyora">Lyora</a>
+        <a href="#innovationen">Innovationen</a><a href="#projekte">Projekte</a>
+        <a href="#roadmap">Roadmap</a><a href="#news">News</a><a href="#ueber-uns">Über uns</a>
+      </nav>
+      <a class="outline-btn nav-contact" href="#kontakt">Kontakt</a>
     </div>
-
-    <nav>
-      <a href="#start">Start</a>
-      <a href="#bereiche">Bereiche</a>
-      <a href="#lyora">Lyora</a>
-      <a href="#roadmap">Roadmap</a>
-      <a href="#about">Über uns</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-
   </header>
 
-
   <main>
-
-    <!-- =========================
-         STARTSEITE
-    ========================= -->
-
-    <section class="hero" id="start">
-
-      <div class="hero-label">
-        Independent Digital Project
+    <section class="container hero" id="start">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Technologie&nbsp; · &nbsp;Forschung&nbsp; · &nbsp;Innovation</div>
+        <h1>K Vision <span>Core</span></h1>
+        <div class="hero-sub">Gemeinsam gestalten wir die digitale Zukunft.</div>
+        <p class="hero-copy">K Vision Core ist eine technologieorientierte Marke mit dem Ziel, eigene digitale Lösungen zu entwickeln, neue Ideen zu erforschen und innovative Projekte Schritt für Schritt Wirklichkeit werden zu lassen.</p>
+        <div class="actions">
+          <a class="outline-btn" href="#projekte">Unsere Projekte&nbsp; →</a>
+          <a class="outline-btn" href="#ueber-uns">Mehr erfahren&nbsp; →</a>
+        </div>
       </div>
-
-      <h1>
-        Welcome to<br>
-        <span>KVisionCore</span>
-      </h1>
-
-      <p>
-        Ein unabhängiges Projekt rund um künstliche Intelligenz,
-        Softwareentwicklung, digitale Technologien und neue Ideen.
-      </p>
-
-      <a href="#bereiche" class="button">
-        Unsere Vision entdecken
-      </a>
-
+      <div class="hero-art reveal" aria-label="Abstraktes metallisches K-Symbol"><div class="orbit"></div><div class="hero-k">K</div></div>
     </section>
 
-
-    <!-- =========================
-         BEREICHE
-    ========================= -->
-
-    <section id="bereiche">
-
-      <h2 class="section-title">
-        Unsere <span>Bereiche</span>
-      </h2>
-
-      <p class="section-description">
-        KVisionCore verbindet verschiedene digitale Themenbereiche.
-        Von künstlicher Intelligenz über Software bis hin zu
-        zukünftigen technologischen Projekten.
-      </p>
-
-      <div class="cards">
-
-        <div class="card">
-          <div class="card-label">01 / Intelligence</div>
-          <h3>Künstliche Intelligenz</h3>
-          <p>
-            Entwicklung und Erforschung intelligenter Systeme,
-            digitaler Assistenten und zukünftiger KI-Anwendungen.
-          </p>
+    <section class="section" id="bereiche">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Was wir entwickeln</div><h2>Unsere <span class="accent">Bereiche</span></h2><p>Verschiedene Disziplinen, eine gemeinsame Ausrichtung: Technologie sinnvoll weiterdenken und daraus konkrete Projekte entwickeln.</p></div>
+        <div class="grid">
+          <article class="card reveal" id="ki"><div class="icon">01 / AI</div><h3>KI-Entwicklung</h3><p>Konzeption und Entwicklung intelligenter Anwendungen, KI-gestützter Werkzeuge und digitaler Assistenten.</p></article>
+          <article class="card reveal" id="software"><div class="icon">02 / DEV</div><h3>Software</h3><p>Eigene Programme, Webanwendungen und digitale Werkzeuge – mit Fokus auf Nutzen, Bedienbarkeit und Zuverlässigkeit.</p></article>
+          <article class="card reveal" id="lyora"><div class="icon">03 / LYORA</div><h3>Lyora</h3><p>Ein eigenständiges KI-Projekt innerhalb des K-Vision-Core-Ökosystems. Weitere Informationen folgen mit dem Projektfortschritt.</p></article>
+          <article class="card reveal" id="innovationen"><div class="icon">04 / LAB</div><h3>Forschung & Innovation</h3><p>Neue Ansätze untersuchen, Ideen testen und technische Prototypen entwickeln.</p></article>
+          <article class="card reveal"><div class="icon">05 / GLOBAL</div><h3>Globale Perspektive</h3><p>Langfristig internationale Projekte, Austausch und Kooperationen ermöglichen.</p></article>
+          <article class="card reveal"><div class="icon">06 / VISION</div><h3>Zukunft gestalten</h3><p>Eine langfristige Vision verfolgen und aus Konzepten nachvollziehbare Ergebnisse machen.</p></article>
         </div>
-
-        <div class="card">
-          <div class="card-label">02 / Development</div>
-          <h3>Software</h3>
-          <p>
-            Eigene Programme, digitale Werkzeuge und Anwendungen,
-            die neue Möglichkeiten schaffen und Aufgaben vereinfachen.
-          </p>
-        </div>
-
-        <div class="card">
-          <div class="card-label">03 / Innovation</div>
-          <h3>Neue Projekte</h3>
-          <p>
-            Neue Konzepte, Experimente und technische Ideen,
-            die KVisionCore in Zukunft erweitern können.
-          </p>
-        </div>
-
       </div>
-
     </section>
 
-
-    <!-- =========================
-         LYORA
-    ========================= -->
-
-    <section id="lyora">
-
-      <div class="lyora">
-
-        <div class="hero-label">
-          Future AI Concept
-        </div>
-
-        <h2>
-          Meet <span>Lyora</span>
-        </h2>
-
-        <p>
-          Lyora ist ein zukünftiges KI-Konzept innerhalb
-          von KVisionCore. Das Projekt soll sich Schritt
-          für Schritt weiterentwickeln und neue intelligente
-          Funktionen erhalten.
-        </p>
-
+    <section class="section" id="projekte">
+      <div class="container split">
+        <div class="section-head reveal"><div class="eyebrow">Von der Idee zur Umsetzung</div><h2>Projekte & <span class="accent">Entwicklung</span></h2><p>Hier entsteht die zentrale Übersicht der KVC-Projekte. Mit der Zeit werden einzelne Vorhaben mit konkreten Beschreibungen, Demos und nachvollziehbaren Entwicklungsständen ergänzt.</p><a class="outline-btn" href="#kontakt">Projekt vorschlagen&nbsp; →</a></div>
+        <div class="feature-panel reveal"><div class="eyebrow">Projektübersicht</div><h3>Ein Platz für neue Entwicklungen.</h3><ul class="list"><li>KI-Anwendungen und digitale Assistenten</li><li>Software und Webprojekte</li><li>Forschungsansätze und Prototypen</li><li>Innovative Konzepte</li></ul><span class="project-status">PROJEKTÜBERSICHT WIRD AUFGEBAUT</span></div>
       </div>
-
     </section>
 
-
-    <!-- =========================
-         ROADMAP
-    ========================= -->
-
-    <section id="roadmap">
-
-      <h2 class="section-title">
-        KVisionCore <span>Roadmap</span>
-      </h2>
-
-      <p class="section-description">
-        Die Roadmap zeigt die geplanten Entwicklungsrichtungen
-        und zukünftigen Ziele von KVisionCore.
-      </p>
-
-      <div class="roadmap">
-
-        <div class="roadmap-item">
-
-          <div class="phase">Phase 01</div>
-
-          <h3>Grundaufbau</h3>
-
-          <p>
-            Aufbau und Weiterentwicklung der KVisionCore-Plattform.
-            Dazu gehören die Website, das Design, die technische
-            Grundlage und die ersten eigenen Konzepte.
-          </p>
-
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Der nächste Schritt</div><h2>Unsere <span class="accent">Roadmap</span></h2><p>Ein realistischer Entwicklungsplan – Fortschritte werden aktualisiert, sobald die jeweiligen Schritte tatsächlich erreicht sind.</p></div>
+        <div class="timeline">
+          <div class="timeline-item reveal"><h3>01 · Fundament</h3><p>Marke, Website, technische Grundlagen und klare Projektziele definieren.</p></div>
+          <div class="timeline-item reveal"><h3>02 · Erste Entwicklungen</h3><p>Erste eigene KI- und Softwareprojekte konzipieren, umsetzen und dokumentieren.</p></div>
+          <div class="timeline-item reveal"><h3>03 · Veröffentlichung</h3><p>Ausgewählte Projekte veröffentlichen, Feedback sammeln und verbessern.</p></div>
+          <div class="timeline-item reveal"><h3>04 · Wachstum</h3><p>Zusammenarbeit, weitere Projekte und tragfähige Geschäftsmodelle entwickeln.</p></div>
+          <div class="timeline-item reveal"><h3>05 · Internationale Perspektive</h3><p>Langfristig internationale Kooperationen und Projekte aufbauen.</p></div>
         </div>
-
-
-        <div class="roadmap-item">
-
-          <div class="phase">Phase 02</div>
-
-          <h3>Software & Tools</h3>
-
-          <p>
-            Entwicklung erster eigener Programme, digitaler
-            Werkzeuge und praktischer Anwendungen.
-          </p>
-
-        </div>
-
-
-        <div class="roadmap-item">
-
-          <div class="phase">Phase 03</div>
-
-          <h3>KI-Entwicklung</h3>
-
-          <p>
-            Weiterentwicklung des Lyora-Konzepts und Erforschung
-            neuer Möglichkeiten im Bereich künstlicher Intelligenz.
-          </p>
-
-        </div>
-
-
-        <div class="roadmap-item">
-
-          <div class="phase">Phase 04</div>
-
-          <h3>Erweiterung</h3>
-
-          <p>
-            Ausbau der Plattform, neue Projekte und zusätzliche
-            Funktionen für die Zukunft von KVisionCore.
-          </p>
-
-        </div>
-
       </div>
-
     </section>
 
-
-    <!-- =========================
-         ÜBER KVISIONCORE
-    ========================= -->
-
-    <section id="about">
-
-      <h2 class="section-title">
-        Über <span>KVisionCore</span>
-      </h2>
-
-      <p class="section-description">
-        Eine eigene Vision. Eigene Ideen. Eigene Entwicklungen.
-      </p>
-
-      <div class="about-box">
-
-        <p>
-          KVisionCore ist ein unabhängiges, privat entwickeltes
-          Projekt mit dem Ziel, eigene Ideen im Bereich
-          Technologie, künstliche Intelligenz und Software
-          umzusetzen.
-          <br><br>
-          Das Projekt wird eigenständig entwickelt und soll
-          kontinuierlich wachsen. Neue Konzepte, Experimente
-          und Verbesserungen bilden die Grundlage für die
-          zukünftige Entwicklung.
-          <br><br>
-          KVisionCore steht für Kreativität, technisches
-          Interesse und die Motivation, eigene digitale
-          Projekte zu verwirklichen.
-        </p>
-
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-head reveal"><div class="eyebrow">Aktuelles</div><h2>News & <span class="accent">Updates</span></h2><p>Hier erscheinen künftig Neuigkeiten, Projektupdates und wichtige Ankündigungen von K Vision Core.</p></div>
+        <div class="card reveal"><div class="icon">KVC / UPDATE</div><h3>Die neue Website entsteht</h3><p>Der digitale Auftritt von K Vision Core wird neu aufgebaut. Weitere Neuigkeiten folgen, sobald es konkrete Entwicklungen zu berichten gibt.</p><span class="project-status">WEBSITE-AUFBAU</span></div>
       </div>
-
     </section>
 
-
-    <!-- =========================
-         IDEEN UND FEEDBACK
-    ========================= -->
-
-    <section id="kontakt">
-
-      <h2 class="section-title">
-        Ideen & <span>Feedback</span>
-      </h2>
-
-      <p class="section-description">
-        KVisionCore soll sich stetig verbessern.
-        Neue Ideen, Vorschläge und konstruktive Kritik
-        sind jederzeit willkommen.
-      </p>
-
-
-      <!-- IDEEN -->
-
-      <div class="contact-box">
-
-        <h3>Hast du eine Idee?</h3>
-
-        <p>
-          Du hast einen Vorschlag für eine neue Funktion,
-          ein eigenes Programm oder ein zukünftiges
-          KVisionCore-Projekt?
-        </p>
-
-        <a
-          class="contact-button"
-          href="mailto:KVisionCore@web.de?subject=Neue%20Idee%20f%C3%BCr%20KVisionCore&body=Hallo%20KVisionCore%2C%0A%0AIch%20habe%20eine%20Idee%20f%C3%BCr%20euch%3A%0A%0A"
-        >
-          ✉ Idee für KVisionCore
-        </a>
-
-
-        <div class="contact-divider"></div>
-
-
-        <!-- FEEDBACK -->
-
-        <h3>Feedback & Verbesserungen</h3>
-
-        <p>
-          Du hast Kritik, einen Verbesserungsvorschlag
-          oder möchtest deine Meinung zum Projekt teilen?
-          Dann freuen wir uns auf deine Nachricht.
-        </p>
-
-        <a
-          class="contact-button"
-          href="mailto:KVisionCore@web.de?subject=Feedback%20f%C3%BCr%20KVisionCore&body=Hallo%20KVisionCore%2C%0A%0AMein%20Feedback%20zum%20Projekt%3A%0A%0A"
-        >
-          Feedback senden
-        </a>
-
-
-        <div class="contact-divider"></div>
-
-        <p>
-          Direkter Kontakt:
-          <a
-            class="contact-email"
-            href="mailto:KVisionCore@web.de"
-          >
-            KVisionCore@web.de
-          </a>
-        </p>
-
+    <section class="section" id="ueber-uns">
+      <div class="container split">
+        <div class="section-head reveal"><div class="eyebrow">Unsere Identität</div><h2>Über <span class="accent">K Vision Core</span></h2><p>K Vision Core verbindet die Ausrichtung eines modernen Technologieunternehmens mit Forschung, Entwicklung und einer langfristig internationalen Perspektive.</p><p>Im Mittelpunkt stehen eigene Ideen, nachvollziehbare Arbeit und der Anspruch, Projekte nicht nur anzukündigen, sondern Schritt für Schritt umzusetzen.</p></div>
+        <div class="feature-panel reveal"><div class="eyebrow">Unsere Leitgedanken</div><h3>Think. Research. Develop. Innovate.</h3><ul class="list"><li>Neugierig bleiben und Fragen stellen</li><li>Ideen sorgfältig prüfen und testen</li><li>Technologien verantwortungsvoll entwickeln</li><li>Ergebnisse transparent kommunizieren</li></ul></div>
       </div>
-
     </section>
 
+    <section class="section" id="kontakt">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div><div class="eyebrow">Kontakt & Zusammenarbeit</div><h2 style="font-size:clamp(30px,4vw,44px);margin:8px 0">Eine Idee im Kopf?</h2><p class="muted" style="margin:0">Für Fragen, Projektideen oder mögliche Kooperationen.</p></div>
+          <a class="outline-btn" href="mailto:KVisionCore@web.de?subject=Anfrage%20an%20K%20Vision%20Core">E-Mail schreiben&nbsp; →</a>
+        </div>
+        <p class="notice">Hinweis: Die Kontaktadresse ist als bisher vorgesehene Adresse eingebunden. Bitte vor Veröffentlichung prüfen, ob sie aktiv und korrekt ist.</p>
+      </div>
+    </section>
   </main>
 
-
-  <!-- =========================
-       FOOTER
-  ========================= -->
-
   <footer>
-
-    <div class="footer-logo">
-      K<span>VisionCore</span>
+    <div class="container footer-row">
+      <div>© <span id="year"></span> K Vision Core · Technologie. Forschung. Innovation.</div>
+      <div class="small-links"><a href="#start">Nach oben ↑</a><a href="mailto:KVisionCore@web.de">Kontakt</a></div>
     </div>
-
-    <p>
-      Independent Digital Project
-    </p>
-
-    <p>
-      Intelligent Software. New Ideas. Future Technology.
-    </p>
-
-    <p style="margin-top: 20px;">
-      © 2026 KVisionCore
-    </p>
-
+    <div class="container notice">Vor einer öffentlichen Veröffentlichung bitte Impressum, Datenschutzerklärung und alle rechtlichen Angaben ergänzen und prüfen.</div>
   </footer>
 
-</body>
-</html>
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.textContent = open ? 'Schließen ✕' : 'Menü ☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = 'Menü ☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
 
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    const sections = document.querySelectorAll('main section[id]');
+    const links = document.querySelectorAll('.navlinks a');
+    const activeObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    sections.forEach(section => activeObserver.observe(section));
+  </script>
 </body>
 </html>
